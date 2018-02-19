@@ -31,7 +31,7 @@ public abstract class SoftTrailingStop implements Job {
 
   @AutoValue.Builder
   @JsonPOJOBuilder(withPrefix = "")
-  public static abstract class Builder implements JobBuilder {
+  public static abstract class Builder implements JobBuilder<SoftTrailingStop> {
 
     @JsonCreator private static Builder create() { return SoftTrailingStop.builder(); }
 
