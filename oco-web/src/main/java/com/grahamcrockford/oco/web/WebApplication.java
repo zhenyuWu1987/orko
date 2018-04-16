@@ -15,7 +15,6 @@ import com.google.inject.Guice;
 import com.google.inject.Injector;
 import com.google.inject.servlet.GuiceFilter;
 import com.grahamcrockford.oco.OcoConfiguration;
-import com.grahamcrockford.oco.web.service.TickerWebSocketServer;
 import com.grahamcrockford.oco.wiring.EnvironmentInitialiser;
 import com.grahamcrockford.oco.wiring.ManagedServiceTask;
 import com.grahamcrockford.oco.wiring.WebResource;
