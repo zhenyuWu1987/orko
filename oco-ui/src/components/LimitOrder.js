@@ -18,7 +18,7 @@ const RadioInput = Button.extend`
     ${props => props.right ? "3px" : "0"}
     ${props => props.right ? "3px" : "0"}
     ${props => props.left ? "3px" : "0"};
-  width: 90px;
+  width: 58px;
 `
 
 const RadioGroup = styled.div``
@@ -86,7 +86,7 @@ const LimitOrder = props => {
       <Button
         disabled={!valid}
         onClick={props.onSubmit}
-        width={180}
+        width={120}
         bg={props.job.direction === "BUY" ? "buy" : "sell"}
       >
         {props.job.direction}
