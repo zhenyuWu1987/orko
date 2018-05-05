@@ -3,7 +3,6 @@ package com.grahamcrockford.oco.web;
 import java.util.Set;
 
 import javax.inject.Inject;
-import javax.websocket.server.ServerEndpointConfig;
 import javax.ws.rs.client.Client;
 
 import org.slf4j.Logger;
@@ -13,7 +12,9 @@ import com.google.inject.Guice;
 import com.google.inject.Injector;
 import com.google.inject.servlet.GuiceFilter;
 import com.grahamcrockford.oco.OcoConfiguration;
+import com.grahamcrockford.oco.websocket.WebSocketBundleInit;
 import com.grahamcrockford.oco.wiring.EnvironmentInitialiser;
+
 import io.dropwizard.Application;
 import io.dropwizard.client.JerseyClientBuilder;
 import io.dropwizard.configuration.EnvironmentVariableSubstitutor;
@@ -31,6 +32,7 @@ public class WebApplication extends Application<OcoConfiguration> {
   }
 
   @Inject private Set<EnvironmentInitialiser> environmentInitialisers;
+  @Inject private WebSocketBundleInit webSocketBundleInit;
 
   private WebsocketBundle websocketBundle;
 
@@ -72,10 +74,6 @@ public class WebApplication extends Application<OcoConfiguration> {
       .peek(t -> LOGGER.info("Initialising environment for {}", t))
       .forEach(t -> t.init(environment));
 
-    final ServerEndpointConfig config = ServerEndpointConfig.Builder
-        .create(OcoWebSocketServer.class, "/ws")
-        .build();
-    config.getUserProperties().put(Injector.class.getName(), injector);
-    websocketBundle.addEndpoint(config);
+    webSocketBundleInit.init(websocketBundle);
   }
 }

@@ -7,6 +7,7 @@ import com.google.inject.AbstractModule;
 import com.grahamcrockford.oco.OcoApplicationModule;
 import com.grahamcrockford.oco.OcoConfiguration;
 import com.grahamcrockford.oco.guardian.GuardianModule;
+import com.grahamcrockford.oco.mq.MqModule;
 import com.grahamcrockford.oco.telegram.TelegramModule;
 
 import io.dropwizard.setup.Environment;
@@ -25,7 +26,8 @@ class WorkerModule extends AbstractModule {
   @Override
   protected void configure() {
     install(appModule);
+    install(new MqModule());
     install(new TelegramModule());
-    install(new GuardianModule());
+    install(new GuardianModule(true));
   }
 }
