@@ -2,7 +2,7 @@ import React from "react"
 import { Icon } from "semantic-ui-react"
 import styled from "styled-components"
 import { fontSize, color, fontWeight, space } from "styled-system"
-import { formatMoney } from "../../util/numberUtils"
+import { formatNumber } from "../../util/numberUtils"
 import Loading from "./Loading"
 import { connect } from "react-redux"
 
@@ -123,9 +123,9 @@ class Price extends React.PureComponent {
         >
           {this.props.children === "--"
             ? "--"
-            : formatMoney(
+            : formatNumber(
                 this.props.children,
-                this.props.counter,
+                this.props.meta ? this.props.meta.priceScale : 8,
                 <Loading fitted />
               )}
         </BarePriceValue>
@@ -149,9 +149,9 @@ class Price extends React.PureComponent {
           >
             {this.props.children === "--"
               ? "--"
-              : formatMoney(
+              : formatNumber(
                   this.props.children,
-                  this.props.counter,
+                  this.props.meta ? this.props.meta.priceScale : 8,
                   <Loading fitted />
                 )}
           </PriceValue>
@@ -164,13 +164,16 @@ class Price extends React.PureComponent {
 const nullOnCLick = number => {}
 
 function mapStateToProps(state, props) {
+  const meta = props.coin ? state.coins.meta[props.coin.key] : undefined
   return {
     title: props.onClick ? undefined : "Copy price to target field",
     onClick: props.onClick
       ? props.onClick
       : state.focus.fn
-        ? value => state.focus.fn(formatMoney(value, props.counter, ""))
-        : nullOnCLick
+        ? value =>
+            state.focus.fn(formatNumber(value, meta ? meta.priceScale : 8, ""))
+        : nullOnCLick,
+    meta
   }
 }
 
