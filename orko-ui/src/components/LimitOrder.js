@@ -19,7 +19,7 @@ const LimitOrder = props => {
 
   return (
     <Form data-orko="limitOrder" as={RawForm}>
-      <Form.Group style={{ flex: "1" }}>
+      <Form.Group>
         <Form.Input
           id="limitPrice"
           required
@@ -48,6 +48,16 @@ const LimitOrder = props => {
           <input />
           <Label>{props.coin.base}</Label>
         </Form.Input>
+      </Form.Group>
+      <Form.Group style={{ flex: "1" }}>
+        <Form.Checkbox
+          title="Use margin account (if supported by the exchange)"
+          id="useMargin"
+          label="Use margin"
+          checked={false}
+          onChange={e => onChange("useMargin", e.target.checked)}
+          disabled={true}
+        />
       </Form.Group>
       <FormButtonBar>
         <Form.Button disabled={!valid} onClick={props.onSell} color="red">
