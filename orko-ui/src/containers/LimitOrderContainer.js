@@ -80,7 +80,6 @@ class LimitOrderContainer extends React.Component {
 
 function mapStateToProps(state) {
   return {
-    auth: state.auth,
     coin: getSelectedCoin(state)
   }
 }
