@@ -20,7 +20,7 @@ import io.reactivex.disposables.Disposable;
 
 class AsynchronouslySelfStoppingJobProcessor implements JobProcessor<AsynchronouslySelfStoppingJob> {
 
-  private final AsynchronouslySelfStoppingJob job;
+  private volatile AsynchronouslySelfStoppingJob job;
   private final JobControl jobControl;
   private final EventBus eventBus;
 
@@ -44,6 +44,11 @@ class AsynchronouslySelfStoppingJobProcessor implements JobProcessor<Asynchronou
     });
     eventBus.post(TestingJobEvent.create(job.id(), EventType.START));
     return Status.RUNNING;
+  }
+
+  @Override
+  public void setReplacedJob(AsynchronouslySelfStoppingJob job) {
+    this.job = job;
   }
 
   @Override
