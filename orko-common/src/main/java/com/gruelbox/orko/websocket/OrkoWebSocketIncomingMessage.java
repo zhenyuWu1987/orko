@@ -52,6 +52,7 @@ abstract class OrkoWebSocketIncomingMessage {
     CHANGE_TRADES,
     CHANGE_USER_TRADE_HISTORY,
     CHANGE_BALANCE,
+    CHANGE_ORDER_STATUS_CHANGE,
     UPDATE_SUBSCRIPTIONS,
 
     /**
