@@ -84,7 +84,9 @@ public class TestMarketDataApplication {
   public void testWithServerReady() throws Exception {
     SUPPORT.before();
     try {
-      client = new JerseyClientBuilder(SUPPORT.getEnvironment()).build("test client");
+      client = new JerseyClientBuilder(SUPPORT.getEnvironment())
+          .using(SUPPORT.getConfiguration().getJerseyClientConfiguration())
+          .build("test client");
       controller.start();
       try {
         controller.updateSubscriptions(subscriptions);
